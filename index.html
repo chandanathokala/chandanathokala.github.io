@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Chandana Thokala, Computer Science and Engineering student." />
+  <title>Chandana Thokala | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(19, 28, 51, .78);
+      --panel-solid: #131c33;
+      --text: #eef2ff;
+      --muted: #aab5cf;
+      --accent: #8b9cff;
+      --accent-2: #64e0c1;
+      --line: rgba(255,255,255,.12);
+      --shadow: 0 22px 70px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(111,130,255,.18), transparent 28rem),
+        radial-gradient(circle at 90% 30%, rgba(70,224,193,.11), transparent 25rem),
+        var(--bg);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px); background: rgba(11,16,32,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { height: 72px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.12rem; }
+    .brand span { color: var(--accent-2); }
+    .nav-links { display: flex; gap: 26px; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: .92rem; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 8px 12px; border-radius: 10px; }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 50px; align-items: center; padding: 86px 0 100px; }
+    .eyebrow { color: var(--accent-2); font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { font-size: clamp(3rem, 7vw, 5.7rem); line-height: 1.02; letter-spacing: -.065em; margin: 18px 0; }
+    h1 .gradient { background: linear-gradient(100deg, #aab6ff, #64e0c1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { color: var(--muted); max-width: 620px; font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 12px; font-weight: 750; border: 1px solid var(--line); transition: transform .2s, border-color .2s; }
+    .btn:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .btn.primary { background: linear-gradient(110deg, #8797ff, #64d9c0); color: #09111e; border: 0; }
+    .hero-card { position: relative; padding: 30px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(145deg, rgba(30,43,76,.9), rgba(15,23,43,.9)); box-shadow: var(--shadow); overflow: hidden; }
+    .hero-card:before { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: rgba(139,156,255,.2); filter: blur(3px); top: -75px; right: -65px; }
+    .avatar { width: 82px; height: 82px; display: grid; place-items: center; border-radius: 24px; font-size: 2rem; font-weight: 900; color: #0b1324; background: linear-gradient(135deg, #aab6ff, #64e0c1); margin-bottom: 25px; }
+    .hero-card h2 { margin: 0 0 5px; font-size: 1.45rem; }
+    .hero-card p { color: var(--muted); margin: 0; }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+    .fact { padding: 13px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.035); }
+    .fact strong { display: block; font-size: .94rem; }
+    .fact small { color: var(--muted); }
+    section { padding: 76px 0; scroll-margin-top: 70px; }
+    .section-head { margin-bottom: 30px; }
+    .section-head h2 { margin: 7px 0; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.045em; }
+    .section-head p { color: var(--muted); max-width: 650px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); }
+    .panel p { color: var(--muted); margin-top: 0; }
+    .highlight-list { display: grid; gap: 13px; }
+    .highlight { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); }
+    .dot { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; background: var(--accent-2); margin-top: 9px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card h3 { margin: 0 0 15px; font-size: 1.05rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { color: #dce4ff; border: 1px solid rgba(139,156,255,.25); background: rgba(139,156,255,.09); padding: 6px 10px; border-radius: 9px; font-size: .83rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { display: flex; flex-direction: column; min-height: 245px; }
+    .project-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .project-icon { width: 45px; height: 45px; display: grid; place-items: center; border-radius: 13px; background: rgba(100,224,193,.12); font-size: 1.3rem; }
+    .project h3 { margin: 18px 0 8px; font-size: 1.22rem; }
+    .project p { color: var(--muted); margin: 0 0 18px; }
+    .project .tags { margin-top: auto; }
+    .education { display: grid; grid-template-columns: 12px 1fr; gap: 17px; }
+    .timeline { width: 10px; border-radius: 10px; background: linear-gradient(#8b9cff, #64e0c1); }
+    .education h3 { margin: 0; }
+    .education p { color: var(--muted); margin: 4px 0 0; }
+    .goal-card { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .goal-card h3 { margin: 0 0 8px; }
+    .goal-card p { color: var(--muted); margin: 0; }
+    .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .contact-panel p { color: var(--muted); margin: 5px 0 0; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 75px 0; }
+      .hero-card { max-width: 520px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 30px, 1100px); }
+      .menu-btn { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 18px 22px 22px; background: #0e1529; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .skills-grid, .project-grid, .goal-card { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+      section { padding: 58px 0; }
+      h1 { font-size: 3.35rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">Chandana<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" id="home">
+        <div>
+          <div class="eyebrow">Computer Science & Engineering Student</div>
+          <h1>Hi, I'm<br><span class="gradient">Chandana.</span></h1>
+          <p class="hero-copy">I’m a CSE student interested in building useful web applications, strengthening my problem-solving skills, and exploring how technology can make everyday tasks easier.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">&nbsp;↗</span></a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="avatar" aria-hidden="true">CT</div>
+          <h2>Chandana Thokala</h2>
+          <p>Learning, building, and growing in technology.</p>
+          <div class="quick-facts">
+            <div class="fact"><strong>II B.Tech</strong><small>Current study</small></div>
+            <div class="fact"><strong>CSE</strong><small>Field of study</small></div>
+            <div class="fact"><strong>Web Development</strong><small>Interest area</small></div>
+            <div class="fact"><strong>Problem Solving</strong><small>Growing skill</small></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="reveal">
+        <div class="section-head"><div class="eyebrow">A little about me</div><h2>Curious by nature. Building with purpose.</h2></div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I’m pursuing a Bachelor of Technology in Computer Science and Engineering. I enjoy learning programming concepts and applying them through practical projects. My current focus is improving my foundations in programming, web development, and software engineering.</p>
+            <p>I value consistency, clear communication, teamwork, and learning through hands-on experience. I’m looking forward to taking on opportunities that help me grow as a developer.</p>
+          </div>
+          <div class="panel highlight-list">
+            <div class="highlight"><span class="dot"></span><span>Interested in full-stack web development and software projects.</span></div>
+            <div class="highlight"><span class="dot"></span><span>Enjoys turning classroom concepts into practical applications.</span></div>
+            <div class="highlight"><span class="dot"></span><span>Focused on improving technical and professional skills.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="reveal">
+        <div class="section-head"><div class="eyebrow">What I'm learning</div><h2>Skills & technologies</h2><p>A snapshot of the tools and concepts I have worked with or am currently learning.</p></div>
+        <div class="skills-grid">
+          <div class="panel skill-card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">JavaScript</span></div></div>
+          <div class="panel skill-card"><h3>Frontend</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">React</span></div></div>
+          <div class="panel skill-card"><h3>Backend & Data</h3><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">JSON Server</span></div></div>
+          <div class="panel skill-card"><h3>Tools</h3><div class="tags"><span class="tag">VS Code</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Postman</span></div></div>
+          <div class="panel skill-card"><h3>Core Concepts</h3><div class="tags"><span class="tag">Data Structures</span><span class="tag">REST APIs</span><span class="tag">DBMS</span></div></div>
+          <div class="panel skill-card"><h3>Professional Skills</h3><div class="tags"><span class="tag">Communication</span><span class="tag">Teamwork</span><span class="tag">Adaptability</span></div></div>
+        </div>
+      </section>
+
+      <section id="projects" class="reveal">
+        <div class="section-head"><div class="eyebrow">Selected work</div><h2>Projects I've worked on</h2><p>Practical projects that helped me explore frontend development, application logic, and full-stack concepts.</p></div>
+        <div class="project-grid">
+          <article class="panel project">
+            <div class="project-top"><div class="project-icon">🍔</div><span class="tag">Web app</span></div>
+            <h3>Food Delivery Platform</h3>
+            <p>A frontend project featuring food categories and an interactive browsing experience, built with core web technologies.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          </article>
+          <article class="panel project">
+            <div class="project-top"><div class="project-icon">🎓</div><span class="tag">CRUD app</span></div>
+            <h3>Student Management System</h3>
+            <p>A student-record application with features to add, edit, delete, search, filter, and view student information.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">JSON Server</span><span class="tag">REST API</span></div>
+          </article>
+          <article class="panel project">
+            <div class="project-top"><div class="project-icon">🩸</div><span class="tag">Full-stack concept</span></div>
+            <h3>Blood Donor Connect</h3>
+            <p>A platform concept connecting blood donors and people who need blood, with registration, donor search, requests, and account features.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="education" class="reveal">
+        <div class="section-head"><div class="eyebrow">Academic journey</div><h2>Education</h2></div>
+        <div class="panel education">
+          <div class="timeline"></div>
+          <div><h3>Bachelor of Technology — Computer Science and Engineering</h3><p>II B.Tech student · Vignan’s Foundation for Science, Technology and Research</p><p>Building a strong foundation in programming, computer science concepts, and application development.</p></div>
+        </div>
+      </section>
+
+      <section id="goals" class="reveal">
+        <div class="section-head"><div class="eyebrow">Looking ahead</div><h2>My goals</h2></div>
+        <div class="goal-card">
+          <div class="panel"><h3>Short-term goal</h3><p>Strengthen my technical skills, gain practical experience, and work towards securing a good opportunity in a reputed MNC.</p></div>
+          <div class="panel"><h3>Long-term goal</h3><p>Pursue a master’s degree in the United States and build a career in the global technology industry.</p></div>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal">
+        <div class="panel contact-panel">
+          <div><div class="eyebrow">Let's connect</div><h2 style="margin:7px 0 0; letter-spacing:-.04em;">Have an opportunity or idea?</h2><p>I’d be happy to connect and learn from new experiences.</p></div>
+          <a class="btn primary" href="mailto:your-email@example.com" id="emailLink">Add your email to connect ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Chandana Thokala</span><span>Designed and built with HTML, CSS & JavaScript.</span></div></footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(section => observer.observe(section));
+
+    const sections = document.querySelectorAll('main section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 130) current = section.id;
+      });
+      links.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    });
+  </script>
+</body>
+</html>
